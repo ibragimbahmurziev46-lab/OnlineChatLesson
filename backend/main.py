@@ -80,3 +80,5 @@ async def websocket_endpoint(websocket: WebSocket, username: str):
     except WebSocketDisconnect:
         manager.disconnect(username)
         await manager.broadcast(system_message(f"{username} покинул чат"))
+    except Exception:
+        manager.disconnect(username)
